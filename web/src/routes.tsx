@@ -2,8 +2,13 @@ import { useEffect, type ReactNode } from "react";
 import { Navigate, Outlet, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { defaultLocale, isLocale, type Locale } from "../../shared/src/locale.js";
 import { brandedTitle } from "../../shared/src/messages.js";
-import { languageStorageKey, publicNavigation, PublicLayout, usePublicSite } from "./components/PublicLayout.js";
+import { languageStorageKey, PublicLayout, usePublicSite } from "./components/PublicLayout.js";
 import { contacts } from "./contacts.js";
+import { About } from "./pages/About.js";
+import { Breed } from "./pages/Breed.js";
+import { Contact } from "./pages/Contact.js";
+import { Home } from "./pages/Home.js";
+import { WhyUs } from "./pages/WhyUs.js";
 import { NotFound } from "./pages/NotFound.js";
 import styles from "./styles/layout.module.css";
 
@@ -48,15 +53,18 @@ function MissingPage() {
   return <PageTitle title={brandedTitle(messages.request.notFound)}><NotFound /></PageTitle>;
 }
 
-type PageKey = (typeof publicNavigation)[number][0];
-
-function ShellPage({ page }: { page: PageKey }) {
+function PublicPage({
+  page,
+  children,
+}: {
+  page: keyof ReturnType<typeof usePublicSite>["messages"]["nav"];
+  children?: ReactNode;
+}) {
   const { messages } = usePublicSite();
-  const heading = page === "home" ? messages.homeTitle : messages.nav[page];
-  const title = page === "home" ? heading : brandedTitle(heading);
+  const title = page === "home" ? messages.homeTitle : brandedTitle(messages.nav[page]);
   return (
     <PageTitle title={title}>
-      <section className={styles.message}><h1>{heading}</h1></section>
+      {children ?? <section className={styles.message}><h1>{messages.nav[page]}</h1></section>}
     </PageTitle>
   );
 }
@@ -67,14 +75,14 @@ export function AppRoutes() {
       <Route index element={<HomeRedirect />} />
       {import.meta.env.VITE_PAGES === "true" && <Route path="admin/*" element={<UnknownRoute />} />}
       <Route path=":locale" element={<LocalizedLayout />}>
-        <Route index element={<ShellPage page="home" />} />
-        {publicNavigation
-          .filter(([key]) => key !== "home")
-          .map(([key, suffix]) => <Route key={key} path={suffix.slice(1)} element={<ShellPage page={key} />} />)}
+        <Route index element={<PublicPage page="home"><Home /></PublicPage>} />
+        <Route path="about" element={<PublicPage page="about"><About /></PublicPage>} />
+        <Route path="kittens" element={<PublicPage page="kittens" />} />
+        <Route path="breed" element={<PublicPage page="breed"><Breed /></PublicPage>} />
+        <Route path="why-us" element={<PublicPage page="whyUs"><WhyUs /></PublicPage>} />
+        <Route path="contact" element={<PublicPage page="contact"><Contact /></PublicPage>} />
         <Route path="*" element={<MissingPage />} />
       </Route>
     </Routes>
   );
 }
-
-

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, type ReactNode } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import type { Locale } from "../../../shared/src/locale.js";
 import { brand } from "../../../shared/src/messages.js";
 import { contacts as defaultContacts, type Contacts } from "../contacts.js";
@@ -43,6 +43,7 @@ export function PublicLayout({
 }) {
   const { pathname, search, hash } = useLocation();
   const messages = dictionaries[locale];
+  const currentPath = pathname.replace(/\/+$/, "");
   const mainRef = useRef<HTMLElement>(null);
   const previousPath = useRef(pathname);
 
@@ -90,13 +91,19 @@ export function PublicLayout({
             </Link>
             <nav aria-label={messages.accessibility.mainMenu} className={styles.navigationArea}>
               <ul className={styles.navigation}>
-                {publicNavigation.map(([key, suffix]) => (
+                {publicNavigation.map(([key, suffix]) => {
+                  const destination = `/${locale}${suffix}`;
+                  const active = currentPath === destination || (
+                    key === "kittens" && currentPath.startsWith(`${destination}/`)
+                  );
+                  return (
                     <li key={key}>
-                      <NavLink to={`/${locale}${suffix}`} end={key === "home"}>
+                      <Link to={destination} aria-current={active ? "page" : undefined}>
                         {messages.nav[key]}
-                      </NavLink>
+                      </Link>
                     </li>
-                  ))}
+                  );
+                })}
               </ul>
             </nav>
             <LanguageSwitcher current={locale} path={pathname + search + hash} />
@@ -112,4 +119,3 @@ export function PublicLayout({
     </PublicContext.Provider>
   );
 }
-

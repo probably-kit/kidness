@@ -10,13 +10,13 @@
   z-index: 1;
   inset-inline-start: var(--gutter);
   inset-block-start: 1rem;
-  transform: translateY(calc(-100% - 1rem));
+  clip-path: inset(50%);
   padding: .5rem 1rem;
   color: var(--paper);
   background: var(--espresso);
 }
 
-.skipLink:focus { transform: none; }
+.skipLink:focus { clip-path: none; }
 
 .header { border-bottom: 1px solid var(--rule); }
 
