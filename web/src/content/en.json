@@ -1,0 +1,275 @@
+{
+  "homeIntro": "KidNess Cattery is a non-profit organisation. Breeding and caring for Scottish Straight cats is our beloved hobby and something we truly enjoy.",
+  "sections": [
+    {
+      "id": "about",
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "ABOUT US"
+        },
+        {
+          "kind": "paragraph",
+          "text": "KidNess Cattery is a non-profit organisation. Breeding and caring for Scottish Straight cats is our beloved hobby and something we truly enjoy."
+        },
+        {
+          "kind": "paragraph",
+          "text": "We love taking part in cat shows with our pets, caring for them in our everyday lives, welcoming new kittens into the world and watching them grow and develop. We also enjoy meeting new people and sharing our little furry bundles of joy with them."
+        },
+        {
+          "kind": "paragraph",
+          "text": "We have sufficient experience and knowledge to responsibly breed healthy kittens with excellent inherited characteristics."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Our breeding cats have pedigrees covering 4–5 generations and possess excellent breed characteristics. They undergo comprehensive veterinary examinations, infectious disease screening and felinological assessments."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Scottish Fold cats are not used in our breeding programme, so testing for the fold-ear gene is not necessary. Our breeding activities are guided by the international WCF organisation and Fennica Cattus ry, an officially registered Finnish association of pedigree cat breeders."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Our cats live surrounded by love and care, enjoying the freedom to move around our spacious home. All kittens receive plenty of attention and adapt easily to their new families."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Each cat in our home has its own litter tray and water bowl. These are cleaned and replenished regularly. Our cats also have plenty of toys and scratching posts. As a result, kittens quickly and easily learn to use their litter trays and scratching posts."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Our cats receive high-quality holistic dry and wet food from Pure Nature. We use dust-free Compact Care cat litter, made from high-quality natural clay, zeolite and a mild fragrance. Our kittens also receive regular health check-ups, deworming treatments and vaccinations."
+        }
+      ]
+    },
+    {
+      "id": "ourKittens",
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "OUR KITTENS"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Our kittens move to their new loving homes no earlier than 14 weeks of age. By that time, they have been microchipped, dewormed and vaccinated twice. They are also fully accustomed to using a litter tray and scratching post."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Our kittens are well socialised and enjoy interacting with people. They are comfortable around new people and other animals. They can also be suitable companions for families with young children."
+        },
+        {
+          "kind": "paragraph",
+          "text": "New owners receive:"
+        },
+        {
+          "kind": "listItem",
+          "text": "- a purchase and sale agreement"
+        },
+        {
+          "kind": "listItem",
+          "text": "- a veterinary certificate"
+        },
+        {
+          "kind": "listItem",
+          "text": "- a vaccination record"
+        },
+        {
+          "kind": "listItem",
+          "text": "- dry and wet food for the first few days"
+        },
+        {
+          "kind": "listItem",
+          "text": "- toys"
+        },
+        {
+          "kind": "listItem",
+          "text": "- a kitten care guide"
+        },
+        {
+          "kind": "listItem",
+          "text": "- a gift package from Musti ja Mirri."
+        },
+        {
+          "kind": "paragraph",
+          "text": "The pedigree certificate is handed over to the new owners once the cat has been spayed or neutered at 10–12 months of age."
+        },
+        {
+          "kind": "paragraph",
+          "text": "We do our best to stay in touch with the families who adopt our kittens and are always happy to follow their growth and development."
+        },
+        {
+          "kind": "paragraph",
+          "text": "It is important to us to know that every kitten lives in a safe place and a positive environment. We also greatly appreciate receiving positive feedback and updates from our kittens' new owners."
+        }
+      ]
+    },
+    {
+      "id": "breed",
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "ABOUT THE BREED"
+        },
+        {
+          "kind": "paragraph",
+          "text": "The Scottish Straight was originally considered a variation of the Scottish Fold and was used primarily to maintain healthy offspring in Scottish Fold breeding programmes. As breeding Scottish Fold cats became prohibited in many countries, Scottish cat breeders were reluctant to abandon their work. They sought independent breed recognition for the straight-eared cats, highlighting their exceptional characteristics in both appearance and temperament. As a result, in November 2026, the international cat organisation WCF introduced new breed designations: SSS for short-haired cats and SSL for long-haired cats. A separate breed standard was also established."
+        },
+        {
+          "kind": "paragraph",
+          "text": "For a long time, it was commonly believed that Scottish cats differed from British cats only in their ear shape. However, this is not the case. These breeds are also genetically quite different. In appearance, British cats are generally much more massive and robust, while Scottish cats have a more elegant appearance. Scottish cats have rounded heads set on strong, short necks. Their characteristic features include full cheeks, a rounded forehead and prominent whisker pads. Their ears are upright and relatively small, with moderately wide bases. The tips are slightly rounded and point forward. One of the most distinctive features of Scottish Straights is their large, round eyes. Their coat can be short or medium-length (in Highland-type cats), with a well-developed undercoat. It is exceptionally soft and plush."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Scottish cats generally have a gentler and friendlier temperament than British cats. British cats tend to be more independent and often prefer to keep their distance. Scottish cats usually get along well with children and quickly become attached to their owners. They do not always enjoy sitting on someone's lap, but they love being close to their families and taking part in everyday household activities. They often develop their own little daily routines with their owners. Adult cats rarely meow, provided they are healthy and nothing is troubling them."
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "ABOUT HEALTH"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Unlike Scottish Folds, straight-eared Scottish cats do not carry the mutated gene responsible for folded ears, which can cause bone and joint problems. These cats are known for their good health and relatively long life expectancy. With proper nutrition, regular parasite prevention, timely vaccinations and standard preventive care, Scottish Straights can live for an average of more than 15 years."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Scottish Straight cats are easy to care for and do not require any special treatment. They simply need the same basic care as other domestic cats."
+        },
+        {
+          "kind": "paragraph",
+          "text": "This includes:"
+        },
+        {
+          "kind": "listItem",
+          "text": "- regular brushing"
+        },
+        {
+          "kind": "listItem",
+          "text": "- trimming their claws as they grow"
+        },
+        {
+          "kind": "listItem",
+          "text": "- regular ear cleaning"
+        },
+        {
+          "kind": "listItem",
+          "text": "- monitoring the condition of their eyes and teeth."
+        }
+      ]
+    },
+    {
+      "id": "importantInformation",
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "IMPORTANT INFORMATION"
+        },
+        {
+          "kind": "subheading",
+          "text": "1. Weight management"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Due to their calm temperament, Scottish cats can be prone to gaining excess weight, especially after being spayed or neutered. As a cat grows and matures, its diet should be adjusted to a less calorie-dense food. The daily food portion may need to be reduced, and regular physical activity should be encouraged."
+        },
+        {
+          "kind": "subheading",
+          "text": "2. Watery eyes"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Purebred Scottish cats quite often experience watery eyes. This is associated with the anatomy of their skull and the shortened structure of their tear ducts. Due to the structure of their faces, the tear fluid that keeps their eyes moist does not always drain properly into the nasal cavity. Instead, it may overflow the edge of the lower eyelid. This is particularly noticeable in light-coloured kittens. Watery eyes can also occur in other breeds, including British and Persian cats."
+        },
+        {
+          "kind": "paragraph",
+          "text": "If the discharge is not pus-like, and the cat is active and eating well, watery eyes do not necessarily indicate an illness or abnormality. The eyes can be gently cleaned using a cotton pad moistened with boiled water. A separate clean cotton pad should be used for each eye."
+        }
+      ]
+    },
+    {
+      "id": "whyUs",
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "WHY CHOOSE US?"
+        },
+        {
+          "kind": "paragraph",
+          "text": "What can you be sure to receive when you adopt one of our kittens?"
+        },
+        {
+          "kind": "subheading",
+          "text": "First of all"
+        },
+        {
+          "kind": "paragraph",
+          "text": "You can always contact us if you have any questions or would like further information. We are always happy to listen and answer your questions. We guarantee a friendly and welcoming atmosphere. If, for any reason, you are not yet ready to purchase a kitten, simply asking for information does not commit you to anything. Every conversation also gives us additional opportunities to develop and improve."
+        },
+        {
+          "kind": "subheading",
+          "text": "Secondly"
+        },
+        {
+          "kind": "paragraph",
+          "text": "You are always welcome to visit our home, meet the kittens and see the conditions in which our cats live. Direct contact with the animals gives you the opportunity to discover the kitten you feel a special connection with — and the one that feels drawn to you. This feeling is difficult to describe in words, but you will certainly recognise it."
+        },
+        {
+          "kind": "subheading",
+          "text": "Thirdly"
+        },
+        {
+          "kind": "paragraph",
+          "text": "You can reserve a kitten and arrange for its move to a later date, giving yourself more time to prepare for its arrival. Creating a safe and comfortable environment for a new kitten sometimes takes time, and we are happy to look after it until you are ready."
+        },
+        {
+          "kind": "subheading",
+          "text": "Fourthly"
+        },
+        {
+          "kind": "paragraph",
+          "text": "You are guaranteed a healthy, purebred cat with excellent breed characteristics developed through many years of selective breeding. And this is about much more than simply being fully litter-trained."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Kittens that have received gentle care and attention from their very first days and havegrown up alongside their mother and other cats develop into well-adjusted, affectionate, confident and playful companions. As a result, a kitten moving to its new family is already well accustomed to people, everyday household sounds and other animals. It is well socialised, which usually makes the adaptation process in its new home much quicker and easier."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Together with your kitten, you will receive a complete starter package containing:"
+        },
+        {
+          "kind": "listItem",
+          "text": "- a purchase and sale agreement"
+        },
+        {
+          "kind": "listItem",
+          "text": "- a health record booklet with vaccination details"
+        },
+        {
+          "kind": "listItem",
+          "text": "- a veterinary health certificate"
+        },
+        {
+          "kind": "listItem",
+          "text": "- a printed kitten care guide"
+        },
+        {
+          "kind": "listItem",
+          "text": "- wet and dry food for the first few days"
+        },
+        {
+          "kind": "listItem",
+          "text": "- gifts and discount coupons from Musti ja Mirri."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Once your kitten has grown up and has been spayed or neutered, you will receive its pedigree certificate by post. With this certificate, you can participate in WCF cat shows organised around the world."
+        }
+      ]
+    }
+  ]
+}

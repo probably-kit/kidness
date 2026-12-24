@@ -1,0 +1,239 @@
+{
+  "homeIntro": "KidNess-kissala on voittoa tavoittelematon toimija. Skotlannin suorakorvaisten kissojen kasvattaminen ja hoitaminen on meille rakas harrastus ja sydämen asia.",
+  "sections": [
+    {
+      "id": "about",
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "MEISTÄ"
+        },
+        {
+          "kind": "paragraph",
+          "text": "KidNess-kissala on voittoa tavoittelematon toimija. Skotlannin suorakorvaisten kissojen kasvattaminen ja hoitaminen on meille rakas harrastus ja sydämen asia. Pidämme näyttelyissä käymisestä kissojemme kanssa. Nautimme niiden päivittäisestä hoitamisesta, uusien pentujen syntymän seuraamisesta sekä niiden kasvun ja kehityksen seuraamisesta. Meille on myös tärkeää tutustua uusiin ihmisiin ja jakaa heidän kanssaan nämä pienet, karvaiset ilonaiheet."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Meillä on riittävästi kokemusta ja tietoa terveiden, hyvien perinnöllisten ominaisuuksien omaavien pentujen vastuulliseen kasvattamiseen. Jalostuskissoillamme on 4–5 sukupolven sukutaulut, ja ne edustavat rodulle tyypillisiä erinomaisia ominaisuuksia. Kissoille tehdään kattavat eläinlääketieteelliset, tartuntatauteihin liittyvät ja felinologiset tutkimukset. Kasvatuksessa ei käytetä skotlanninluppakorvaisia kissoja, joten luppakorvaisuuteen liittyvän geenin testaaminen ei ole tarpeen. Kasvatustyötämme ohjaavat maailmanlaajuinen WCF-kissajärjestö sekä Suomessa virallisesti rekisteröity rotukissakasvattajien yhdistys Fennica Cattus ry."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Kissamme elävät rakkauden ja huolenpidon ympäröiminä ja saavat liikkua vapaasti suuressa kodissamme. Kaikki pennut saavat runsaasti huomiota ja tottuvat helposti uusiin koteihin. Kodin jokaiselle kissalle on oma hiekkalaatikko ja juoma-astia. Ne puhdistetaan ja täytetään säännöllisesti. Kissoilla on lisäksi runsaasti leluja ja raapimapuita. Näin pennut oppivat helposti käyttämään hiekkalaatikkoa ja raapimapuuta."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Kissamme saavat laadukasta kuivaruokaa ja märkäruokaa Pure Nature -valmistajalta. Käytämme hiekkalaatikoissa pölyämätöntä Compact Care -kissanhiekkaa, joka sisältää korkealaatuista luonnonsavea, zeoliittia ja mietoa hajustetta."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Pennut käyvät myös säännöllisesti terveystarkastuksissa, ne madotetaan ja rokotetaan."
+        }
+      ]
+    },
+    {
+      "id": "ourKittens",
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "PENNUSTAMME"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Pentumme muuttavat uusiin rakastaviin koteihin aikaisintaan 14 viikon ikäisinä. Siihen mennessä ne on mikrosirutettu, madotettu ja rokotettu kahdesti. Ne osaavat käyttää hiekkalaatikkoa ja raapimapuuta. Pennut ovat sosiaalisia ja tottuneet ihmisiin. Ne suhtautuvat ystävällisesti myös uusiin ihmisiin ja eläimiin. Ne ovat turvallisia myös pienten lasten perheissä."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Uudet omistajat saavat mukaansa:"
+        },
+        {
+          "kind": "listItem",
+          "text": "- kauppasopimuksen"
+        },
+        {
+          "kind": "listItem",
+          "text": "- eläinlääkärin terveystodistuksen"
+        },
+        {
+          "kind": "listItem",
+          "text": "- rokotustodistuksen"
+        },
+        {
+          "kind": "listItem",
+          "text": "- kuivaruokaa ja märkäruokaa ensimmäisiksi päiviksi"
+        },
+        {
+          "kind": "listItem",
+          "text": "- leluja"
+        },
+        {
+          "kind": "listItem",
+          "text": "- pennun hoito-ohjeet"
+        },
+        {
+          "kind": "listItem",
+          "text": "- lahjapaketin Musti ja Mirri -liikkeeltä."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Sukutaulu luovutetaan uusille omistajille, kun kissa on steriloitu tai kastroitu 10–12 kuukauden iässä."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Haluamme pitää yhteyttä kasvatteihimme ja seuraamme mielellämme niiden kasvua ja kehitystä. Meille on tärkeää tietää, että jokainen pentu elää turvallisessa paikassa ja hyvissä olosuhteissa. Saamme myös paljon iloa uusien omistajien myönteisistä palautteista ja kuulumisista."
+        }
+      ]
+    },
+    {
+      "id": "breed",
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "RODUSTA"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Skotlannin suorakorvainen kissa eli Scottish Straight oli alun perin skotlanninluppakorvaisen kissan (Scottish Fold) muunnos. Sitä käytettiin aikoinaan luppakorvaisten kissojen terveiden jälkeläisten saamiseksi. Kun Scottish Fold -kissojen kasvatus kiellettiin monissa maissa, skotlantilaisten kissojen kasvattajat eivät halunneet lopettaa kasvatustyötään. He pyrkivät saamaan suorakorvaisille kissoille itsenäisen rotuaseman ja tunnustuksen niiden erityisistä ulkomuotoon ja luonteeseen liittyvistä ominaisuuksista. Näin marraskuussa 2026 kansainvälinen kissajärjestö WCF otti käyttöön uuden rotumerkinnän: SSS lyhytkarvaisille ja SSL pitkäkarvaisille kissoille. Samalla rodulle vahvistettiin oma rotumääritelmä."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Pitkään ajateltiin, että skotlantilaiset kissat eroavat brittiläisistä kissoista ainoastaan korviensa asennon perusteella. Tämä käsitys ei kuitenkaan pidä paikkaansa. Nämä kissarodut eroavat toisistaan myös geneettisellä tasolla."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Ulkonäöltään brittiläiset kissat ovat yleensä huomattavasti rotevarakenteisempia, kun taas skotlantilaiset kissat ovat elegantimpia. Skotlantilaisten kissojen pää on pyöreä, ja se sijaitsee vahvan ja lyhyen kaulan päällä. Rodulle ovat tyypillisiä täyteläiset posket, pyöreä otsa ja selvästi erottuvat viiksityynyt. Korvat ovat pystyt, pienet ja tyvestään keskileveät. Korvien kärjet ovat hieman pyöristyneet ja suuntautuvat eteenpäin. Scottish Straight -kissojen yksi tunnusomaisimmista piirteistä ovat suuret ja pyöreät silmät. Turkki on lyhyt tai keskipitkä (Highland-tyypillä). Aluskarva on hyvin kehittynyt, ja turkki on erittäin pehmeä ja pehmolelumaisen samettinen."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Skotlantilaisten kissojen luonne on yleensä lempeämpi ja ystävällisempi kuin brittiläisten kissojen. Brittiläiset kissat ovat usein itsenäisiä ja viihtyvät mielellään omissa oloissaan. Skotlantilaiset kissat tulevat helposti toimeen lasten kanssa ja kiintyvät nopeasti omistajiinsa. Ne eivät aina pidä sylissä olemisesta, mutta viihtyvät mielellään ihmistensä lähellä ja osallistuvat kodin arkeen. Niille muodostuu usein omia yhteisiä päivittäisiä tapoja omistajiensa kanssa. Aikuiset kissat naukuvat yleensä hyvin harvoin, jos ne ovat terveitä eikä mikään vaivaa niitä."
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "TERVEYS TIETOA"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Toisin kuin Scottish Fold -kissoilla, suorakorvaisilla skotlantilaisilla kissoilla ei ole luppakorvaisuuden aiheuttavaa mutatoitunutta geeniä, joka voi aiheuttaa luuston ja nivelten ongelmia. Nämä kissat tunnetaan hyvästä terveydestään ja suhteellisen pitkästä eliniästään. Asianmukaisella hoidolla, laadukkaalla ravinnolla, oikea-aikaisella madotuksella ja rokotuksilla sekä säännöllisellä terveyden seurannalla skotlantilaiset suorat kissat voivat elää keskimäärin jopa 15 vuotta tai enemmän."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Skotlannin suorakorvaiset kissat ovat helppohoitoisia eivätkä vaadi erityistä hoitoa. Riittää, että huolehditaan samoista perushoitotoimenpiteistä kuin muidenkin kotikissojen kohdalla. Näitä ovat esimerkiksi: turkin harjaaminen, kynsien leikkaaminen niiden kasvaessa, korvien säännöllinen puhdistaminen, silmien ja hampaiden kunnon seuraaminen."
+        }
+      ]
+    },
+    {
+      "id": "importantInformation",
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "HUOMIOITAVAA"
+        },
+        {
+          "kind": "subheading",
+          "text": "1. Painonhallinta"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Rauhallisen luonteensa vuoksi skotlantilaiset kissat voivat olla alttiita ylipainolle, erityisesti steriloinnin tai kastraation jälkeen. Kissan kasvaessa ja aikuistuessa sen ruokavalio kannattaa vaihtaa vähemmän energiaa sisältävään ruokaan. Päivittäistä ruoka-annosta tulee tarvittaessa pienentää ja kissan riittävästä liikunnasta huolehtia."
+        },
+        {
+          "kind": "subheading",
+          "text": "2. Silmien vuotaminen"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Puhdasrotuisilla skotlantilaisilla kissoilla esiintyy melko usein silmien vetistämistä. Myös joillakin muilla kissaroduilla, kuten brittiläisillä ja persialaisilla kissoilla, esiintyy silmien vetistämistä. Tämä liittyy kallon anatomiaan ja kyynelkanavan lyhyeen rakenteeseen. Kissan kasvojen rakenteen vuoksi silmiä kosteuttava kyynelneste ei aina pääse normaalisti nenäonteloon, vaan sitä voi valua alemman silmäluomen reunan yli. Ilmiö näkyy erityisesti vaaleanvärisillä pennuilla."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Jos silmäerite ei ole märkivää, kissa on aktiivinen ja syö hyvin, silmien vetistäminen ei tässä tapauksessa välttämättä tarkoita sairautta tai poikkeavuutta. Silmät voi puhdistaa tavallisella vanulapulla, joka on kostutettu keitetyllä vedellä. Kumpaakin silmää varten tulee käyttää omaa puhdasta vanulappua."
+        }
+      ]
+    },
+    {
+      "id": "whyUs",
+      "blocks": [
+        {
+          "kind": "heading",
+          "text": "MIKSI VALITA MEIDÄT?"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Mitä saat varmasti, kun hankit pennun meiltä?"
+        },
+        {
+          "kind": "subheading",
+          "text": "Ensinnäkin"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Voit aina ottaa meihin yhteyttä, jos sinulla on kysyttävää tai haluat lisätietoja. Kuuntelemme mielellämme ja vastaamme kaikkiin kysymyksiisi. Haluamme tarjota ystävällisen ja kodikkaan ilmapiirin. Jos et ole vielä valmis hankkimaan kissanpentua, tiedustelu ei sido sinua mihinkään. Jokainen yhteydenotto antaa myös meille uusia mahdollisuuksia kehittyä ja oppia."
+        },
+        {
+          "kind": "subheading",
+          "text": "Toiseksi"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Voit aina tulla meille kotiin tutustumaan pentuihin ja katsomaan, millaisissa olosuhteissa kissamme elävät. Suora kontakti eläimiin antaa sinulle mahdollisuuden löytää juuri sen pennun, johon tunnet erityistä yhteyttä ja joka puolestaan kiinnostuu sinusta. Tätä tunnetta on vaikea kuvailla sanoin, mutta sen kyllä huomaa."
+        },
+        {
+          "kind": "subheading",
+          "text": "Kolmanneksi"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Voit varata pennun ja sopia sen muuttopäivän myöhemmäksi, jotta ehdit valmistautua paremmin uuden perheenjäsenen tuloon. Pennulle turvallisen ja viihtyisän ympäristön järjestäminen voi joskus vaatia aikaa, ja me huolehdimme pennusta mielellämme siihen asti."
+        },
+        {
+          "kind": "subheading",
+          "text": "Neljänneksi"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Saat varmasti terveen, puhdasrotuisen kissan, jolla on erinomaiset rodunomaiset ominaisuudet, joita on vahvistettu pitkäjänteisellä jalostustyöllä. Kyse ei ole pelkästään siitä, että pentu osaa käyttää hiekkalaatikkoa täydellisesti. Pennut, jotka ovat saaneet hellää hoitoa ja huolenpitoa ensimmäisistä elinpäivistään lähtien ja kasvaneet emonsa sekä muiden kissojen seurassa, kehittyvät tasapainoisiksi, lempeiksi, rohkeiksi ja leikkisiksi kissoiksi."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Siksi uuteen perheeseen muuttava pentu on jo hyvin tottunut ihmisiin, kodin ääniin ja muihin eläimiin. Se on saanut hyvän sosiaalistumisen, minkä ansiosta sopeutuminen uuteen kotiin sujuu yleensä nopeasti."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Pennun mukana saat kokonaisuuden, johon kuuluvat:"
+        },
+        {
+          "kind": "listItem",
+          "text": "kauppasopimus"
+        },
+        {
+          "kind": "listItem",
+          "text": "rokotuskirja"
+        },
+        {
+          "kind": "listItem",
+          "text": "eläinlääkärin terveystodistus"
+        },
+        {
+          "kind": "listItem",
+          "text": "painettu pennun hoito-opas"
+        },
+        {
+          "kind": "listItem",
+          "text": "märkäruokaa ja kuivaruokaa ensimmäisiksi päiviksi"
+        },
+        {
+          "kind": "listItem",
+          "text": "lahjoja ja alennuskuponkeja Musti ja Mirri -liikkeeseen."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Kun pentu on kasvanut ja se on steriloitu tai kastroitu, saat sukutaulun postitse. Sen avulla voit osallistua WCF:n järjestämiin kissanäyttelyihin kaikkialla maailmassa."
+        }
+      ]
+    }
+  ]
+}
