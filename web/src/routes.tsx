@@ -1,7 +1,8 @@
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Navigate, Outlet, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { defaultLocale, isLocale, type Locale } from "../../shared/src/locale.js";
-import { brandedTitle } from "../../shared/src/messages.js";
+import { missingMetadata, type Page } from "../../shared/src/metadata.js";
+import { browserMetadata, useRouteMetadata } from "./components/RouteMetadata.js";
 import { languageStorageKey, PublicLayout, usePublicSite } from "./components/PublicLayout.js";
 import { contacts } from "./contacts.js";
 import { About } from "./pages/About.js";
@@ -42,32 +43,16 @@ function UnknownRoute() {
   );
 }
 
-function PageTitle({ title, children }: { title: string; children: ReactNode }) {
-  useEffect(() => {
-    document.title = title;
-  }, [title]);
-  return children;
-}
-
 function MissingPage() {
-  const { messages } = usePublicSite();
-  return <PageTitle title={brandedTitle(messages.request.notFound)}><NotFound /></PageTitle>;
+  const { locale } = usePublicSite();
+  useRouteMetadata(missingMetadata(locale));
+  return <NotFound />;
 }
 
-function PublicPage({
-  page,
-  children,
-}: {
-  page: keyof ReturnType<typeof usePublicSite>["messages"]["nav"];
-  children: ReactNode;
-}) {
-  const { messages } = usePublicSite();
-  const title = page === "home" ? messages.homeTitle : brandedTitle(messages.nav[page]);
-  return (
-    <PageTitle title={title}>
-      {children}
-    </PageTitle>
-  );
+function PublicPage({ page, children }: { page: Page; children: ReactNode }) {
+  const { locale } = usePublicSite();
+  useRouteMetadata(browserMetadata(locale, page));
+  return children;
 }
 
 export function AppRoutes() {
@@ -88,3 +73,4 @@ export function AppRoutes() {
     </Routes>
   );
 }
+

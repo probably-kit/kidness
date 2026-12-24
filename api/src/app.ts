@@ -5,10 +5,11 @@ import { publicKittenRouter } from './kittens.js';
 import { ApiError, handleError } from './errors.js';
 import { localPhotoStore, type PhotoStore } from './photo-store.js';
 import { kittenPhotoRouter, photoPreviewRouter } from './photos.js';
+import { webRouter } from './metadata.js';
 import { noStore } from './security.js';
 import { requireAdmin, sessionRouter } from './session.js';
 
-export function createApp({ pool, origin, photoStore }: { pool: Pool; origin: string; photoStore?: PhotoStore }) {
+export function createApp({ pool, origin, photoStore, webDirectory }: { pool: Pool; origin: string; photoStore?: PhotoStore; webDirectory?: string }) {
   const app = express();
   app.disable('x-powered-by');
   const siteOrigin = new URL(origin).origin;
@@ -30,6 +31,8 @@ export function createApp({ pool, origin, photoStore }: { pool: Pool; origin: st
   app.use('/api/admin', admin);
 
   app.use('/api', (_request, _response, next) => next(new ApiError(404, 'NOT_FOUND')));
+  app.use(webRouter(pool, siteOrigin, webDirectory));
   app.use(handleError);
   return app;
 }
+

@@ -1,20 +1,14 @@
 import type { PublicMessages } from "../../../shared/src/messages.js";
+import { metadataMessages } from "../../../shared/src/metadata.js";
 
 export const en: PublicMessages = {
-  nav: {
-    home: "Home",
-    about: "About us",
-    kittens: "Kittens",
-    breed: "Breed and health",
-    whyUs: "Why us?",
-    contact: "Contact",
-  },
+  nav: metadataMessages.en.nav,
   accessibility: {
     skipToContent: "Skip to content",
     mainMenu: "Main menu",
     language: "Language",
   },
-  homeTitle: "KidNess Cattery",
+  homeTitle: metadataMessages.en.homeTitle,
   groups: {
     available: "Available kittens",
     reserved: "Reserved kittens",
@@ -63,17 +57,9 @@ export const en: PublicMessages = {
     loading: "Loading…",
     error: "Could not load the information.",
     retry: "Try again",
-    notFound: "Page not found",
+    notFound: metadataMessages.en.notFound,
   },
-  descriptions: {
-    home: "Meet KidNess Cattery and its Scottish Straight kittens in Finland.",
-    about: "Read about daily life and cat care at KidNess.",
-    kittens: "See the KidNess kittens and their availability.",
-    detail: ({ name }) => `Photos and details of ${name} at KidNess Cattery.`,
-    breed: "Learn about the Scottish Straight breed, health and care.",
-    whyUs: "Find out what comes with a kitten from KidNess.",
-    contact: "Contact details for KidNess Cattery.",
-  },
+  descriptions: metadataMessages.en.descriptions,
   colour: {
     black: "Black",
     blue: "Blue",

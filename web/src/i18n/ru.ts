@@ -1,20 +1,14 @@
 import type { PublicMessages } from "../../../shared/src/messages.js";
+import { metadataMessages } from "../../../shared/src/metadata.js";
 
 export const ru: PublicMessages = {
-  nav: {
-    home: "Главная",
-    about: "О нас",
-    kittens: "Котята",
-    breed: "Порода и здоровье",
-    whyUs: "Почему мы?",
-    contact: "Контакты",
-  },
+  nav: metadataMessages.ru.nav,
   accessibility: {
     skipToContent: "Перейти к содержанию",
     mainMenu: "Главное меню",
     language: "Язык",
   },
-  homeTitle: "Питомник KidNess",
+  homeTitle: metadataMessages.ru.homeTitle,
   groups: {
     available: "Свободные котята",
     reserved: "Зарезервированные котята",
@@ -63,17 +57,9 @@ export const ru: PublicMessages = {
     loading: "Загрузка…",
     error: "Не удалось загрузить данные.",
     retry: "Попробовать снова",
-    notFound: "Страница не найдена",
+    notFound: metadataMessages.ru.notFound,
   },
-  descriptions: {
-    home: "Познакомьтесь с питомником KidNess и шотландскими прямоухими котятами в Финляндии.",
-    about: "Узнайте о жизни кошек и уходе за ними в питомнике KidNess.",
-    kittens: "Посмотрите котят KidNess и узнайте, кто из них свободен.",
-    detail: ({ name }) => `${name} — фотографии и сведения о котёнке из питомника KidNess.`,
-    breed: "Узнайте о шотландских прямоухих кошках, их здоровье и уходе за ними.",
-    whyUs: "Узнайте, что вы получите вместе с котёнком из KidNess.",
-    contact: "Контакты питомника KidNess.",
-  },
+  descriptions: metadataMessages.ru.descriptions,
   colour: {
     black: "Чёрный",
     blue: "Голубой",

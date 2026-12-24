@@ -1,20 +1,14 @@
 import type { PublicMessages } from "../../../shared/src/messages.js";
+import { metadataMessages } from "../../../shared/src/metadata.js";
 
 export const fi: PublicMessages = {
-  nav: {
-    home: "Etusivu",
-    about: "Meistä",
-    kittens: "Pennut",
-    breed: "Rotu ja terveys",
-    whyUs: "Miksi me?",
-    contact: "Yhteystiedot",
-  },
+  nav: metadataMessages.fi.nav,
   accessibility: {
     skipToContent: "Siirry sisältöön",
     mainMenu: "Päävalikko",
     language: "Kieli",
   },
-  homeTitle: "KidNess-kissala",
+  homeTitle: metadataMessages.fi.homeTitle,
   groups: {
     available: "Vapaat pennut",
     reserved: "Varatut pennut",
@@ -63,17 +57,9 @@ export const fi: PublicMessages = {
     loading: "Ladataan…",
     error: "Tietojen lataaminen epäonnistui.",
     retry: "Yritä uudelleen",
-    notFound: "Sivua ei löytynyt",
+    notFound: metadataMessages.fi.notFound,
   },
-  descriptions: {
-    home: "Tutustu KidNess-kissalaan ja Scottish Straight -pentuihin Suomessa.",
-    about: "Tutustu KidNess-kissalan arkeen ja kissojen hoitoon.",
-    kittens: "Katso KidNessin pennut ja niiden varaustilanne.",
-    detail: ({ name }) => `${name} – kuvat ja tiedot KidNess-kissalassa.`,
-    breed: "Lue Scottish Straight -rodusta, terveydestä ja hoidosta.",
-    whyUs: "Lue, mitä saat pennun mukana KidNess-kissalasta.",
-    contact: "KidNess-kissalan yhteystiedot.",
-  },
+  descriptions: metadataMessages.fi.descriptions,
   colour: {
     black: "Musta",
     blue: "Sininen",

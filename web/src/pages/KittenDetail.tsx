@@ -1,6 +1,7 @@
-import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { brandedTitle } from "../../../shared/src/messages.js";
+import { missingMetadata } from "../../../shared/src/metadata.js";
+import { browserMetadata, useRouteMetadata } from "../components/RouteMetadata.js";
 import { getPublicKitten, usePublicRequest } from "../api.js";
 import { CallLink } from "../components/CallLink.js";
 import { Gallery } from "../components/Gallery.js";
@@ -13,13 +14,12 @@ export function KittenDetail() {
   const { id = "" } = useParams();
   const { locale, messages, contacts } = usePublicSite();
   const { request, retry } = usePublicRequest(getPublicKitten, id);
-  const title = request.state === "ready"
-    ? request.data?.name ?? messages.request.notFound
-    : messages.nav.kittens;
-
-  useEffect(() => {
-    document.title = brandedTitle(title);
-  }, [title]);
+  const metadata = request.state === "ready"
+    ? request.data ? browserMetadata(locale, request.data) : missingMetadata(locale)
+    : request.state === "error"
+      ? { locale, title: brandedTitle(messages.request.error), noindex: true }
+      : undefined;
+  useRouteMetadata(metadata);
 
   if (request.state !== "ready") {
     return <div className={styles.catalogue}><RequestState state={request.state} retry={retry} /></div>;
@@ -51,3 +51,5 @@ export function KittenDetail() {
     </article>
   );
 }
+
+

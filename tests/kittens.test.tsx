@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -99,6 +99,8 @@ describe("public catalogue", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(available)));
     const main = open(`/en/kittens/${available.id}`);
     expect(await main.findByRole("heading", { name: available.name })).toBeDefined();
+    await waitFor(() => expect(document.title).toBe(`${available.name} — KidNess`));
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute("href")).toContain(`/en/kittens/${available.id}`);
     const [first, second] = [1, 2].map((n) => en.gallery.photo({ name: available.name, n, total: 2 }));
     expect(main.getByRole("img", { name: first }).getAttribute("src")).toContain("/first/");
     await userEvent.click(main.getByRole("button", { name: en.gallery.next }));
@@ -112,6 +114,7 @@ describe("public catalogue", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 404 })));
     const main = open(`/en/kittens/${available.id}`);
     expect(await main.findByRole("heading", { name: en.request.notFound })).toBeDefined();
+    await waitFor(() => expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex"));
   });
 
   it("never fetches a live catalogue or detail in the static preview", async () => {
@@ -126,3 +129,5 @@ describe("public catalogue", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 });
+
+

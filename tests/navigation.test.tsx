@@ -41,6 +41,27 @@ describe("public navigation", () => {
     expect(localStorage.getItem(languageStorageKey)).toBe(locale);
   });
 
+  it("synchronizes metadata as the locale and page change", async () => {
+    document.documentElement.dataset.siteBase = "https://kidness.test/";
+    try {
+      open("/en/about");
+      expect(document.title).toBe("About us — KidNess");
+      expect(document.querySelector('link[rel="canonical"]')?.getAttribute("href"))
+        .toBe("https://kidness.test/en/about");
+      await userEvent.selectOptions(screen.getByRole("combobox", { name: "Language" }), "fi");
+      expect(document.title).toBe("Meistä — KidNess");
+      expect(document.querySelector('link[rel="alternate"][hreflang="x-default"]')?.getAttribute("href"))
+        .toBe("https://kidness.test/fi/about");
+      await userEvent.click(screen.getByRole("link", { name: "Yhteystiedot" }));
+      expect(document.querySelector('link[rel="canonical"]')?.getAttribute("href"))
+        .toBe("https://kidness.test/fi/contact");
+      expect(document.querySelector('meta[name="description"]')?.getAttribute("content"))
+        .toBe("KidNess-kissalan yhteystiedot.");
+    } finally {
+      delete document.documentElement.dataset.siteBase;
+    }
+  });
+
   it("uses a saved preference when opening the root", async () => {
     localStorage.setItem(languageStorageKey, "ru");
     open("/");
@@ -102,3 +123,4 @@ describe("public navigation", () => {
     expect(screen.getByText(en.contacts.phonePending).tagName).toBe("SPAN");
   });
 });
+
