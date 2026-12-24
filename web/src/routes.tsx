@@ -1,6 +1,6 @@
 import { lazy, Suspense, type ReactNode } from "react";
-import { Navigate, Outlet, Route, Routes, useLocation, useParams } from "react-router-dom";
-import { defaultLocale, isLocale, type Locale } from "../../shared/src/locale.js";
+import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
+import { defaultLocale, isLocale, locales, type Locale } from "../../shared/src/locale.js";
 import { missingMetadata, type Page } from "../../shared/src/metadata.js";
 import { browserMetadata, useRouteMetadata } from "./components/RouteMetadata.js";
 import { languageStorageKey, PublicLayout, usePublicSite } from "./components/PublicLayout.js";
@@ -33,9 +33,7 @@ function HomeRedirect() {
   return <Navigate to={{ pathname: `/${preferredLocale()}`, search, hash }} replace />;
 }
 
-function LocalizedLayout() {
-  const { locale } = useParams();
-  if (!isLocale(locale)) return <UnknownRoute />;
+function LocalizedLayout({ locale }: { locale: Locale }) {
   return <PublicLayout locale={locale} contacts={contacts}><Outlet /></PublicLayout>;
 }
 
@@ -67,16 +65,19 @@ export function AppRoutes() {
         path="admin/*"
         element={AdminApp ? <Suspense fallback={null}><AdminApp /></Suspense> : <UnknownRoute />}
       />
-      <Route path=":locale" element={<LocalizedLayout />}>
-        <Route index element={<PublicPage page="home"><Home /></PublicPage>} />
-        <Route path="about" element={<PublicPage page="about"><About /></PublicPage>} />
-        <Route path="kittens" element={<PublicPage page="kittens"><Kittens /></PublicPage>} />
-        <Route path="kittens/:id" element={<KittenDetail />} />
-        <Route path="breed" element={<PublicPage page="breed"><Breed /></PublicPage>} />
-        <Route path="why-us" element={<PublicPage page="whyUs"><WhyUs /></PublicPage>} />
-        <Route path="contact" element={<PublicPage page="contact"><Contact /></PublicPage>} />
-        <Route path="*" element={<MissingPage />} />
-      </Route>
+      {locales.map((locale) => (
+        <Route key={locale} path={locale} caseSensitive element={<LocalizedLayout locale={locale} />}>
+          <Route index element={<PublicPage page="home"><Home /></PublicPage>} />
+          <Route path="about" element={<PublicPage page="about"><About /></PublicPage>} />
+          <Route path="kittens" element={<PublicPage page="kittens"><Kittens /></PublicPage>} />
+          <Route path="kittens/:id" element={<KittenDetail />} />
+          <Route path="breed" element={<PublicPage page="breed"><Breed /></PublicPage>} />
+          <Route path="why-us" element={<PublicPage page="whyUs"><WhyUs /></PublicPage>} />
+          <Route path="contact" element={<PublicPage page="contact"><Contact /></PublicPage>} />
+          <Route path="*" element={<MissingPage />} />
+        </Route>
+      ))}
+      <Route path="*" element={<UnknownRoute />} />
     </Routes>
   );
 }

@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { AdminKitten } from "../shared/src/contracts.js";
-import AdminApp from "../web/src/admin/AdminList.js";
+import { AppRoutes } from "../web/src/routes.js";
 import { admin } from "../web/src/i18n/admin.js";
 
 const draft: AdminKitten = {
@@ -24,7 +24,7 @@ const authenticated = { authenticated: true, csrfToken: "after" };
 function open(path = "/admin") {
   render(
     <MemoryRouter initialEntries={[path]}>
-      <Routes><Route path="/admin/*" element={<AdminApp />} /></Routes>
+      <AppRoutes />
     </MemoryRouter>,
   );
 }
