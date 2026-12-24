@@ -39,7 +39,7 @@ export async function startTestDatabase() {
     await postgres.initialise();
     await postgres.start();
   } catch (error) {
-    await rm(directory, { recursive: true, force: true });
+    await rm(directory, { recursive: true, force: true, maxRetries: 6, retryDelay: 200 });
     throw error;
   }
 
@@ -48,8 +48,7 @@ export async function startTestDatabase() {
     client: () => postgres.getPgClient('postgres', '127.0.0.1'),
     async stop() {
       await postgres.stop();
-      await rm(directory, { recursive: true, force: true });
+      await rm(directory, { recursive: true, force: true, maxRetries: 6, retryDelay: 200 });
     },
   };
 }
-

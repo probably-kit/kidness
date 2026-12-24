@@ -4,8 +4,9 @@ import { editSchema, fieldsSchema, kittenParamsSchema } from "@kidness/shared/co
 import { inTransaction } from "./db.js";
 import { ApiError } from "./errors.js";
 import { adminKittenJson, readKitten, readKittens } from "./kittens.js";
+import { retirePhoto, type PhotoStore } from "./photo-store.js";
 
-export function adminKittenRouter(pool: Pool): Router {
+export function adminKittenRouter(pool: Pool, store: PhotoStore): Router {
   const router = Router();
   router.get("/", async (_req, res) => {
     res.json((await readKittens(pool)).map(adminKittenJson));
@@ -61,8 +62,16 @@ export function adminKittenRouter(pool: Pool): Router {
   });
   router.delete("/:id", async (req, res) => {
     const { id } = kittenParamsSchema.parse(req.params);
-    const result = await pool.query("DELETE FROM kittens WHERE id = $1", [id]);
-    if (result.rowCount === 0) throw new ApiError(404, "NOT_FOUND");
+    const keys = await inTransaction(pool, async (db) => {
+      const locked = await db.query("SELECT id FROM kittens WHERE id = $1 FOR UPDATE", [id]);
+      if (locked.rowCount === 0) throw new ApiError(404, "NOT_FOUND");
+      const photos = await db.query<{ storage_key: string }>(
+        "SELECT storage_key FROM photos WHERE kitten_id = $1", [id],
+      );
+      await db.query("DELETE FROM kittens WHERE id = $1", [id]);
+      return photos.rows.map((photo) => photo.storage_key);
+    });
+    for (const key of keys) await retirePhoto(store, key);
     res.status(204).end();
   });
   return router;
