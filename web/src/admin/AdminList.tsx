@@ -9,10 +9,13 @@ import {
   deleteAdminKitten,
   getAdminKitten,
   listAdminKittens,
+  orderAdminPhotos,
   readSession,
+  removeAdminPhoto,
   signIn,
   signOut,
   updateAdminKitten,
+  uploadAdminPhoto,
   usePublicRequest,
 } from "../api.js";
 import { useRouteMetadata } from "../components/RouteMetadata.js";
@@ -174,9 +177,15 @@ function AdminListRoute({
 
 function EditKittenRoute({
   onUpdate,
+  onUpload,
+  onOrder,
+  onRemove,
   onExpired,
 }: {
   onUpdate: (id: string, edit: Edit) => Promise<AdminKitten>;
+  onUpload: (id: string, file: File) => Promise<AdminKitten>;
+  onOrder: (id: string, photoIds: string[]) => Promise<AdminKitten>;
+  onRemove: (id: string, photoId: string) => Promise<AdminKitten>;
   onExpired: () => void;
 }) {
   const { id = "" } = useParams();
@@ -193,6 +202,11 @@ function EditKittenRoute({
     <KittenEditor
       key={id}
       kitten={edited?.id === id ? edited : request.data}
+      photos={{
+        onUpload: async (file) => setEdited(await onUpload(id, file)),
+        onOrder: async (photoIds) => setEdited(await onOrder(id, photoIds)),
+        onRemove: async (photoId) => setEdited(await onRemove(id, photoId)),
+      }}
       onSave={async (_fields, edit) => {
         if (edit) setEdited(await onUpdate(id, edit));
       }}
@@ -313,6 +327,9 @@ export default function AdminApp() {
                 <EditKittenRoute
                   onExpired={expire}
                   onUpdate={(id, edit) => withSession((csrfToken) => updateAdminKitten(id, edit, csrfToken))}
+                  onUpload={(id, file) => withSession((csrfToken) => uploadAdminPhoto(id, file, csrfToken))}
+                  onOrder={(id, photoIds) => withSession((csrfToken) => orderAdminPhotos(id, photoIds, csrfToken))}
+                  onRemove={(id, photoId) => withSession((csrfToken) => removeAdminPhoto(id, photoId, csrfToken))}
                 />
               )}
             />

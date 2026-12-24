@@ -130,3 +130,26 @@ export async function updateAdminKitten(id: string, edit: Edit, csrfToken: strin
 export async function deleteAdminKitten(id: string, csrfToken: string) {
   await adminRequest(adminKittenPath(id), { method: "DELETE" }, csrfToken);
 }
+
+export async function uploadAdminPhoto(kittenId: string, file: File, csrfToken: string) {
+  const body = new FormData();
+  body.append("photo", file);
+  const response = await adminRequest(`${adminKittenPath(kittenId)}/photos`, { method: "POST", body }, csrfToken);
+  return adminKittenSchema.parse(await response.json());
+}
+
+export async function orderAdminPhotos(kittenId: string, photoIds: string[], csrfToken: string) {
+  const response = await adminRequest(
+    `${adminKittenPath(kittenId)}/photos/order`,
+    { method: "PUT", body: JSON.stringify({ photoIds }) },
+    csrfToken,
+  );
+  return adminKittenSchema.parse(await response.json());
+}
+
+export async function removeAdminPhoto(kittenId: string, photoId: string, csrfToken: string) {
+  const response = await adminRequest(
+    `${adminKittenPath(kittenId)}/photos/${encodeURIComponent(photoId)}`, { method: "DELETE" }, csrfToken,
+  );
+  return adminKittenSchema.parse(await response.json());
+}

@@ -3,6 +3,7 @@ import { colours, fieldsSchema, sexes, statuses, type Fields } from "../../../sh
 import type { AdminKitten, Edit } from "../../../shared/src/contracts.js";
 import { AdminRequestError } from "../api.js";
 import { admin } from "../i18n/admin.js";
+import { PhotoEditor, type PhotoActions } from "./PhotoEditor.js";
 import styles from "./admin.module.css";
 
 type FieldName = keyof Fields;
@@ -14,10 +15,11 @@ export function KittenEditor({
 }: {
   kitten?: AdminKitten;
   onSave: (fields: Fields, edit?: Edit) => Promise<void>;
-  photos?: React.ReactNode;
+  photos?: PhotoActions;
 }) {
   const { fields, kitten: labels, errors } = admin;
   const [pending, setPending] = useState(false);
+  const [photoPending, setPhotoPending] = useState(false);
   const [invalid, setInvalid] = useState<FieldName>();
   const [feedback, setFeedback] = useState<{ success: boolean; message: string }>();
   const title = kitten ? labels.editTitle : labels.create;
@@ -31,7 +33,7 @@ export function KittenEditor({
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (pending) return;
+    if (pending || photoPending) return;
     const form = event.currentTarget;
     const data = new FormData(form);
     const outcome = fieldsSchema.safeParse({
@@ -82,12 +84,12 @@ export function KittenEditor({
           </select>
         </label>
         <label>{fields.colour}
-          <select name="colour" defaultValue={kitten?.colour ?? ""} required aria-invalid={invalid === "colour"}>
+          <select name="colour" aria-describedby="provisional-colours" defaultValue={kitten?.colour ?? ""} required aria-invalid={invalid === "colour"}>
             <option value="" disabled>—</option>
             {colours.map((colour) => <option key={colour} value={colour}>{admin.colour[colour]}</option>)}
           </select>
-          <small>{admin.provisionalColours}</small>
         </label>
+        <small id="provisional-colours">{admin.provisionalColours}</small>
         <label>{fields.birthDate}
           <input
             type="date"
@@ -116,12 +118,19 @@ export function KittenEditor({
         {kitten?.photos.length === 0 && <p>{errors.photoRequired}</p>}
         {feedback && (
           <p role={feedback.success ? "status" : "alert"} className={feedback.success ? undefined : styles.error}>
-            {feedback.message}
+            <span>{feedback.message}</span>
           </p>
         )}
-        <button type="submit" className={styles.primary} disabled={pending}>{labels.save}</button>
+        <button type="submit" className={styles.primary} disabled={pending || photoPending}>{labels.save}</button>
       </form>
-      {photos}
+      {kitten && photos && (
+        <PhotoEditor
+          kitten={kitten}
+          pending={pending || photoPending}
+          onPendingChange={setPhotoPending}
+          {...photos}
+        />
+      )}
     </>
   );
 }
