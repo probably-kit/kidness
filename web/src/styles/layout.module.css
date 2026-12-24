@@ -1,0 +1,139 @@
+.shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.skipLink {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: var(--gutter);
+  inset-block-start: 1rem;
+  transform: translateY(calc(-100% - 1rem));
+  padding: .5rem 1rem;
+  color: var(--paper);
+  background: var(--espresso);
+}
+
+.skipLink:focus { transform: none; }
+
+.header { border-bottom: 1px solid var(--rule); }
+
+.headerInner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(.75rem, 2vw, 2rem);
+  max-width: var(--content-width);
+  padding: .75rem var(--gutter);
+  margin-inline: auto;
+}
+
+.brand {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  color: var(--espresso);
+  text-decoration: none;
+  font: 1.6rem/1 var(--font-display);
+  letter-spacing: -.035em;
+}
+
+.logo {
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.navigation {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: clamp(.65rem, 1.8vw, 1.6rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navigation a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: .2rem;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: .45em;
+  color: var(--muted);
+  font-size: .925rem;
+}
+
+.navigation a:hover,
+.navigation a[aria-current="page"] {
+  color: var(--espresso);
+  text-decoration-color: var(--accent);
+}
+
+.language { justify-self: end; }
+
+.language select {
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  padding: .25rem .4rem;
+  background: var(--ivory);
+}
+
+.main { flex: 1; min-width: 0; }
+.main:focus { outline-offset: -2px; }
+
+.footer {
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font: 1.2rem/1.5 var(--font-display);
+}
+
+.footerInner,
+.message {
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: 1.5rem var(--gutter);
+}
+
+.message h1 {
+  font: clamp(2.5rem, 7vw, 5rem)/1.07 var(--font-display);
+  margin-block: 1.5rem;
+}
+
+.callLink,
+.retry {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: .55rem 1.15rem;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.callLink:hover,
+.retry:hover { background: var(--espresso); }
+
+@media (max-width: 64rem) {
+  .headerInner { grid-template-columns: 1fr 1fr; gap: .25rem .75rem; }
+  .navigationArea { grid-column: 1 / -1; grid-row: 2; }
+}
+
+.callPending {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: .55rem 1.15rem;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+}

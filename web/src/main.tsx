@@ -1,11 +1,16 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import { AppRoutes } from "./routes.js";
+import "./styles/tokens.css";
 
-const root = document.getElementById('root');
-if (!root) throw new Error('Missing root element');
+const app = document.getElementById("root");
+if (!app) throw new Error("Missing root element");
 
-createRoot(root).render(
+createRoot(app).render(
   <StrictMode>
-    <main><h1>KidNess</h1></main>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <AppRoutes />
+    </BrowserRouter>
   </StrictMode>,
 );
