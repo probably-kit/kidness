@@ -7,10 +7,11 @@ import { contacts } from "./contacts.js";
 import { About } from "./pages/About.js";
 import { Breed } from "./pages/Breed.js";
 import { Contact } from "./pages/Contact.js";
+import { KittenDetail } from "./pages/KittenDetail.js";
+import { Kittens } from "./pages/Kittens.js";
 import { Home } from "./pages/Home.js";
 import { WhyUs } from "./pages/WhyUs.js";
 import { NotFound } from "./pages/NotFound.js";
-import styles from "./styles/layout.module.css";
 
 function preferredLocale(): Locale {
   try {
@@ -58,13 +59,13 @@ function PublicPage({
   children,
 }: {
   page: keyof ReturnType<typeof usePublicSite>["messages"]["nav"];
-  children?: ReactNode;
+  children: ReactNode;
 }) {
   const { messages } = usePublicSite();
   const title = page === "home" ? messages.homeTitle : brandedTitle(messages.nav[page]);
   return (
     <PageTitle title={title}>
-      {children ?? <section className={styles.message}><h1>{messages.nav[page]}</h1></section>}
+      {children}
     </PageTitle>
   );
 }
@@ -77,7 +78,8 @@ export function AppRoutes() {
       <Route path=":locale" element={<LocalizedLayout />}>
         <Route index element={<PublicPage page="home"><Home /></PublicPage>} />
         <Route path="about" element={<PublicPage page="about"><About /></PublicPage>} />
-        <Route path="kittens" element={<PublicPage page="kittens" />} />
+        <Route path="kittens" element={<PublicPage page="kittens"><Kittens /></PublicPage>} />
+        <Route path="kittens/:id" element={<KittenDetail />} />
         <Route path="breed" element={<PublicPage page="breed"><Breed /></PublicPage>} />
         <Route path="why-us" element={<PublicPage page="whyUs"><WhyUs /></PublicPage>} />
         <Route path="contact" element={<PublicPage page="contact"><Contact /></PublicPage>} />

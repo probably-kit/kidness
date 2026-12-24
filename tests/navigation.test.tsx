@@ -102,6 +102,3 @@ describe("public navigation", () => {
     expect(screen.getByText(en.contacts.phonePending).tagName).toBe("SPAN");
   });
 });
-
-
-

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { getHomeIntro, getSection } from "../web/src/components/Passage.js";
 import { en } from "../web/src/i18n/en.js";
 import { AppRoutes } from "../web/src/routes.js";
@@ -15,7 +15,10 @@ function open(path: string) {
   return within(screen.getByRole("main"));
 }
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 describe("editorial pages", () => {
   it.each(["fi", "en", "ru"] as const)("shows the exact approved home excerpt in %s", (locale) => {
@@ -57,9 +60,10 @@ describe("editorial pages", () => {
     expect(main.queryAllByRole("link")).toHaveLength(0);
   });
 
-  it("shows an empty availability invitation with the pending phone", () => {
+  it("shows an empty availability invitation with the pending phone", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json([])));
     const main = open("/en");
-    expect(main.getByText(en.emptyAvailability)).toBeDefined();
+    expect(await main.findByText(en.emptyAvailability)).toBeDefined();
     expect(main.getByText(en.contacts.phonePending).tagName).toBe("SPAN");
   });
 });
