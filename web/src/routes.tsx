@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { Navigate, Outlet, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { defaultLocale, isLocale, type Locale } from "../../shared/src/locale.js";
 import { missingMetadata, type Page } from "../../shared/src/metadata.js";
@@ -13,6 +13,10 @@ import { Kittens } from "./pages/Kittens.js";
 import { Home } from "./pages/Home.js";
 import { WhyUs } from "./pages/WhyUs.js";
 import { NotFound } from "./pages/NotFound.js";
+
+const AdminApp = import.meta.env.VITE_PAGES === "true"
+  ? undefined
+  : lazy(() => import("./admin/AdminList.js"));
 
 function preferredLocale(): Locale {
   try {
@@ -59,7 +63,10 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route index element={<HomeRedirect />} />
-      {import.meta.env.VITE_PAGES === "true" && <Route path="admin/*" element={<UnknownRoute />} />}
+      <Route
+        path="admin/*"
+        element={AdminApp ? <Suspense fallback={null}><AdminApp /></Suspense> : <UnknownRoute />}
+      />
       <Route path=":locale" element={<LocalizedLayout />}>
         <Route index element={<PublicPage page="home"><Home /></PublicPage>} />
         <Route path="about" element={<PublicPage page="about"><About /></PublicPage>} />
@@ -73,4 +80,3 @@ export function AppRoutes() {
     </Routes>
   );
 }
-
